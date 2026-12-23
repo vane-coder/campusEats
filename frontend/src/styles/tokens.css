@@ -1,0 +1,55 @@
+/* Design tokens — single source of truth for colour, type and spacing.
+   Mirrors docs/design-tokens.md. Use var(--token) everywhere; never hard-code hex. */
+
+:root {
+  /* Colour */
+  --jollof: #c2410c; /* primary: buttons, header, links */
+  --cocoa: #2b1b12; /* headings, footer */
+  --green: #15803d; /* success, "Ready", add to menu */
+  --gold: #f5b301; /* highlights, rating stars */
+  --cream: #fff8f1; /* page background */
+  --ink: #1f2937; /* body text */
+  --slate: #64748b; /* secondary text, icons */
+  --amber: #b45309; /* status: preparing */
+  --info-blue: #1d4ed8; /* status: received, focus ring */
+  --white: #ffffff;
+
+  /* Typography */
+  --font-head: "Poppins", "Segoe UI", sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+
+  --fs-h1: 24px;
+  --fs-h2: 20px;
+  --fs-h3: 16px;
+  --fs-body: 16px;
+  --fs-caption: 13px;
+
+  --lh-body: 1.5;
+  --lh-head: 1.25;
+
+  /* Spacing scale (8px base) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* Shape */
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-chip: 999px;
+
+  --shadow-card: 0 1px 3px rgba(43, 27, 18, 0.12);
+
+  /* Touch target minimum */
+  --tap: 44px;
+}
+
+/* Desktop type scale */
+@media (min-width: 1024px) {
+  :root {
+    --fs-h1: 32px;
+    --fs-h2: 24px;
+    --fs-h3: 18px;
+    --fs-caption: 14px;
+  }
+}
