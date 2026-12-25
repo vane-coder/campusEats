@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { orders, vendors } from "../data/mock";
+import { orders, vendors, menuItems } from "../data/mock";
 import type { Order, OrderItem, OrderStatus } from "../types";
 
 const router = Router();
@@ -41,14 +41,36 @@ router.post("/", (req, res) => {
   const vendor = vendors.find((v) => v.id === vendorId);
   if (!vendor) return res.status(400).json({ error: "Unknown vendor" });
 
-  const subtotalGhs = items.reduce((sum, i) => sum + i.priceGhs * i.quantity, 0);
+  // Resolve each line against the vendor's live, visible menu. The client's
+  // priceGhs is ignored — it is only a display hint from the cart.
+  const resolved: OrderItem[] = [];
+  for (const line of items) {
+    const { menuItemId, quantity } = line ?? {};
+    const menuItem = menuItems.find((m) => m.id === menuItemId);
+
+    if (!menuItem || menuItem.vendorId !== vendorId || menuItem.hidden) {
+      return res.status(400).json({ error: `Unknown menu item: ${menuItemId}` });
+    }
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      return res.status(400).json({ error: `Invalid quantity for ${menuItemId}` });
+    }
+
+    resolved.push({
+      menuItemId,
+      name: menuItem.name,
+      priceGhs: menuItem.priceGhs,
+      quantity,
+    });
+  }
+
+  const subtotalGhs = resolved.reduce((sum, i) => sum + i.priceGhs * i.quantity, 0);
   const serviceFeeGhs = SERVICE_FEE_GHS;
 
   const order: Order = {
     id: `CE-${orderCounterSeed++}`,
     vendorId,
     vendorName: vendor.name,
-    items,
+    items: resolved,
     subtotalGhs,
     serviceFeeGhs,
     totalGhs: subtotalGhs + serviceFeeGhs,

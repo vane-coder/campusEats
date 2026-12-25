@@ -54,7 +54,9 @@ Each folder has its own `README.md` with setup steps for that part.
 |--------|-------------------------|---------------------------------|
 | GET    | `/api/vendors`          | List vendors (search, category) |
 | GET    | `/api/vendors/:id`      | One vendor + its menu           |
-| GET    | `/api/vendors/:id/menu` | Menu items for a vendor         |
+| GET    | `/api/vendors/:id/menu` | Menu items for a vendor (`?all=1` includes hidden) |
+| POST   | `/api/vendors/:id/menu` | Vendor adds a menu item         |
+| PATCH  | `/api/vendors/:id/menu/:itemId` | Vendor edits/hides a menu item |
 | POST   | `/api/orders`           | Place an order                  |
 | GET    | `/api/orders`           | A student's orders              |
 | GET    | `/api/orders/:id`       | Track one order                 |

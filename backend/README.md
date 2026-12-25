@@ -20,11 +20,22 @@ Health check: `GET http://localhost:4000/api/health`
 |--------|---------------------------|----------------------------------|---------------------|
 | GET    | `/api/vendors`            | `?q=&category=`                  | `Vendor[]`          |
 | GET    | `/api/vendors/:id`        | —                                | `Vendor & { menu }` |
-| GET    | `/api/vendors/:id/menu`   | —                                | `MenuItem[]`        |
+| GET    | `/api/vendors/:id/menu`   | `?all=1` for the vendor's hidden items too | `MenuItem[]` |
+| POST   | `/api/vendors/:id/menu`   | `{ name, priceGhs, category, imageUrl?, hidden? }` | `MenuItem` |
+| PATCH  | `/api/vendors/:id/menu/:itemId` | any of the POST fields     | `MenuItem`          |
 | POST   | `/api/orders`             | `{ vendorId, items, note, pickupTime }` | `Order`      |
 | GET    | `/api/orders`             | —                                | `Order[]`           |
 | GET    | `/api/orders/:id`         | —                                | `Order`             |
 | PATCH  | `/api/orders/:id/status`  | `{ status }`                     | `Order`             |
+
+`POST /api/orders` ignores the client's `priceGhs`/`name`: each line is resolved
+against the vendor's live, visible menu (unknown items, hidden items, items from
+another vendor and bad quantities get a `400`), and the serverside price is used
+for the subtotal. `serviceFeeGhs` is always GHS 2.
+
+### Smoke test
+
+With the server running: `npm run smoke` (uses Node 18+ `fetch`, no deps).
 
 ### Example: place an order
 
@@ -44,9 +55,10 @@ src/
 ├── app.ts               Express app, middleware, route mounting
 ├── routes/
 │   ├── index.ts         Combines all routers under /api
-│   ├── vendors.ts       Vendor directory + menus
+│   ├── vendors.ts       Vendor directory + menus (+ menu manager POST/PATCH)
 │   └── orders.ts        Place, list, track, update status
 ├── data/mock.ts         In-memory vendors, menu items, orders (seed data)
+├── scripts/smoke.cjs    End-to-end smoke test (npm run smoke)
 ├── middleware/
 │   └── errorHandler.ts  Central error + 404 handling
 └── types.ts             Shared types (kept in sync with frontend/src/types)
