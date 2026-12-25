@@ -1,8 +1,16 @@
 # CampusEats — Backend
 
-Node.js + Express (TypeScript). A **mock REST API** that serves in-memory data
-matching the design document's mock-ups. No real database is wired up yet — see
-[`../database/`](../database) for the schema when the team is ready.
+Node.js + Express (TypeScript). REST API for CampusEats. It runs against one of
+three data stores, picked by `DATABASE_URL`:
+
+| `DATABASE_URL` | Store | Notes |
+|---|---|---|
+| unset | `data/mock.ts` in-memory arrays | default — the design's mock-ups, no setup |
+| `postgres://…` | PostgreSQL via `pg` | load `database/schema.sql` + `seed.sql` first |
+| `sqlite:./file.db` / `sqlite::memory:` | SQLite via `node:sqlite` | Node 22.5+, no deps; creates + seeds on first run |
+
+All three implement the same `Store` interface (`src/data/store.ts`), so routes
+and the JSON contract are identical whichever you pick.
 
 ## Run
 
@@ -13,6 +21,24 @@ npm run dev          # http://localhost:4000
 ```
 
 Health check: `GET http://localhost:4000/api/health`
+
+### Against SQLite (campus machine, no Postgres)
+
+```bash
+# backend/ — no server install needed, Node 22.5+ only
+DATABASE_URL=sqlite:./campuseats.sqlite npm run dev
+```
+The file is created, schema'd (`database/schema.sqlite.sql`) and seeded from
+`database/seed.sql` if it doesn't exist yet.
+
+### Against PostgreSQL
+
+```bash
+createdb campuseats
+psql campuseats -f ../database/schema.sql
+psql campuseats -f ../database/seed.sql
+DATABASE_URL=postgres://user:pass@localhost:5432/campuseats npm run dev
+```
 
 ## Endpoints
 
@@ -57,15 +83,28 @@ src/
 │   ├── index.ts         Combines all routers under /api
 │   ├── vendors.ts       Vendor directory + menus (+ menu manager POST/PATCH)
 │   └── orders.ts        Place, list, track, update status
-├── data/mock.ts         In-memory vendors, menu items, orders (seed data)
+├── data/
+│   ├── mock.ts          In-memory seed data (DATABASE_URL unset)
+│   └── store.ts         Store interface + Postgres / SQLite / mock backends
 ├── scripts/smoke.cjs    End-to-end smoke test (npm run smoke)
 ├── middleware/
 │   └── errorHandler.ts  Central error + 404 handling
 └── types.ts             Shared types (kept in sync with frontend/src/types)
 ```
 
-## Swapping in a real database
+## The store layer
 
-Replace the arrays in `data/mock.ts` with queries against your database of
-choice. The route handlers only touch `data/mock.ts`, so nothing else has to
-change. See `database/schema.sql` for a ready-made SQL schema.
+`src/data/store.ts` exposes `getStore()` returning a `Store` with
+`listVendors / getVendor / listMenu / getMenuItem / createMenuItem /
+updateMenuItem / listOrders / getOrder / createOrder / updateOrderStatus`.
+Routes only call those methods — no route touches arrays or SQL directly.
+
+- **mock** — wraps the arrays in `data/mock.ts` (same behaviour as before).
+- **PostgreSQL** — `pg` Pool, parameterised queries, `orders` + `order_items`
+  written in one transaction.
+- **SQLite** — `node:sqlite` (`DatabaseSync`), same schema shape via
+  `database/schema.sqlite.sql` (`SERIAL` → `INTEGER PRIMARY KEY AUTOINCREMENT`,
+  booleans as 0/1).
+
+New tables/columns go in both `database/schema.sql` and
+`database/schema.sqlite.sql`, then in the matching backend in `store.ts`.

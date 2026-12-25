@@ -1,5 +1,6 @@
 -- CampusEats database schema
--- Target: PostgreSQL (works on MySQL/SQLite with minor tweaks).
+-- Target: PostgreSQL 15+ (default). SQLite (local dev) works too:
+-- see the notes marked SQLITE near the bottom of the file.
 -- See database/README.md.
 
 -- Drop in reverse dependency order so the script is re-runnable.
@@ -57,6 +58,10 @@ CREATE INDEX idx_orders_vendor ON orders(vendor_id);
 CREATE INDEX idx_orders_status ON orders(status);
 
 -- Order line items ----------------------------------------------------------
+
+-- PostgreSQL: SERIAL gives an auto-increment integer primary key.
+-- SQLITE: replace the whole column with "id INTEGER PRIMARY KEY AUTOINCREMENT"
+-- and drop the "SERIAL" variant below.
 CREATE TABLE order_items (
     id            SERIAL PRIMARY KEY,
     order_id      VARCHAR(16) NOT NULL REFERENCES orders(id) ON DELETE CASCADE,

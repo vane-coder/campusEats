@@ -2,10 +2,12 @@
 -- Run after schema.sql.
 
 -- Vendors -------------------------------------------------------------------
+-- 1/0 instead of TRUE/FALSE: SQLite has no boolean literals; PostgreSQL
+-- accepts integers for BOOLEAN columns too.
 INSERT INTO vendors (id, name, rating, is_open, hours, queue_level, eta_minutes) VALUES
-    ('tech-junction',     'Tech Junction Canteen', 4.5, TRUE,  '7am-8pm',    'low', 5),
-    ('brunei-food-court', 'Brunei Food Court',     4.2, TRUE,  '8am-7pm',    'low', 12),
-    ('unity-hall-joint',  'Unity Hall Joint',      4.0, FALSE, 'closes 6pm', 'low', 10);
+    ('tech-junction',     'Tech Junction Canteen', 4.5, 1, '7am-8pm',    'low', 5),
+    ('brunei-food-court', 'Brunei Food Court',     4.2, 1, '8am-7pm',    'low', 12),
+    ('unity-hall-joint',  'Unity Hall Joint',      4.0, 0, 'closes 6pm', 'low', 10);
 
 -- Menu items (Tech Junction) ------------------------------------------------
 INSERT INTO menu_items (id, vendor_id, name, price_ghs, category) VALUES

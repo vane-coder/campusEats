@@ -27,8 +27,8 @@ Each folder has its own `README.md` with setup steps for that part.
 |------------|--------|--------|
 | Frontend   | React + Vite + TypeScript, React Router, Context API (cart), plain CSS (Grid/Flexbox) | **Specified in the design document** |
 | Fonts      | Poppins (headings) + Inter (body), from Google Fonts | Specified in the design document |
-| Backend    | Node.js + Express (TypeScript) — mock REST API | *Default — see note below* |
-| Database   | SQL (PostgreSQL-compatible; SQLite for local dev) | *Default — see note below* |
+| Backend    | Node.js + Express (TypeScript) — REST API | *Default — see note below* |
+| Database   | SQL — PostgreSQL (`pg`), SQLite (`node:sqlite`), or in-memory mock, picked by `DATABASE_URL` | *Default — see note below* |
 
 > **Note on the backend/database choice.** The design document specifies the
 > **frontend** stack and design system in full, and describes the backend only as a
@@ -75,6 +75,19 @@ cd frontend && npm install && npm run dev     # http://localhost:5173
 ```
 
 The frontend reads the API base URL from `frontend/.env` (`VITE_API_URL`).
+
+**Database.** With no `DATABASE_URL` the API serves the in-memory mock data.
+To run against a real database, set `DATABASE_URL` in `backend/.env`:
+
+```bash
+# SQLite (Node 22.5+, no server install) — file created + seeded on first run
+DATABASE_URL=sqlite:./campuseats.sqlite
+
+# PostgreSQL — load database/schema.sql then database/seed.sql first
+DATABASE_URL=postgres://user:pass@localhost:5432/campuseats
+```
+
+See `backend/README.md` → "The store layer" and `database/README.md`.
 
 ## Team · Group 45
 
