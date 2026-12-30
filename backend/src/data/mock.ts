@@ -38,6 +38,18 @@ export const menuItems: MenuItem[] = [
   { id: "waakye-special", vendorId: "tech-junction", name: "Waakye Special", priceGhs: 30, category: "rice" },
   { id: "fried-rice-egg", vendorId: "tech-junction", name: "Fried Rice & Egg", priceGhs: 28, category: "rice" },
   { id: "sobolo-500", vendorId: "tech-junction", name: "Sobolo (500ml)", priceGhs: 10, category: "drinks" },
+
+  // UNCONFIRMED: sample menus from the demo page, not checked with the real vendors.
+  // Remove `unconfirmed` from an item once its name and price are confirmed.
+  { id: "banku-tilapia", vendorId: "brunei-food-court", name: "Banku & Tilapia", priceGhs: 45, category: "rice", unconfirmed: true },
+  { id: "kenkey-fish", vendorId: "brunei-food-court", name: "Kenkey & Fish", priceGhs: 30, category: "rice", unconfirmed: true },
+  { id: "chicken-kebab", vendorId: "brunei-food-court", name: "Chicken Kebab", priceGhs: 15, category: "snacks", unconfirmed: true },
+  { id: "bofrot-5", vendorId: "brunei-food-court", name: "Bofrot (5 pieces)", priceGhs: 10, category: "snacks", unconfirmed: true },
+  { id: "bottled-water", vendorId: "brunei-food-court", name: "Bottled Water", priceGhs: 3, category: "drinks", unconfirmed: true },
+  { id: "egg-sandwich", vendorId: "unity-hall-joint", name: "Egg Sandwich", priceGhs: 15, category: "snacks", unconfirmed: true },
+  { id: "rice-stew", vendorId: "unity-hall-joint", name: "Rice & Stew", priceGhs: 25, category: "rice", unconfirmed: true },
+  { id: "chocolate-milk", vendorId: "unity-hall-joint", name: "Chocolate Milk", priceGhs: 12, category: "drinks", unconfirmed: true },
+  { id: "fruit-salad", vendorId: "unity-hall-joint", name: "Fruit Salad", priceGhs: 14, category: "snacks", unconfirmed: true },
 ];
 
 // A couple of seed orders so the dashboard and tracking screens have data.

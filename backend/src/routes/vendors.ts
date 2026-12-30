@@ -1,11 +1,24 @@
 import { Router } from "express";
 import { getStore } from "../data/store";
+import { requireOwnVendor } from "../middleware/requireVendor";
 import type { MenuCategory, MenuItem } from "../types";
 
 const router = Router();
 
 function isMenuCategory(value: string): value is MenuCategory {
   return value === "rice" || value === "snacks" || value === "drinks";
+}
+
+// Limits match the menu_items columns: VARCHAR(120) and NUMERIC(8,2).
+const NAME_ERROR = "name is required, up to 120 characters";
+const PRICE_ERROR = "priceGhs must be a number from 0 to 999999.99";
+
+function isValidName(value: unknown): value is string {
+  return typeof value === "string" && value.trim() !== "" && value.trim().length <= 120;
+}
+
+function isValidPrice(value: unknown): value is number {
+  return typeof value === "number" && value >= 0 && value <= 999999.99;
 }
 
 const wrap = (fn: (req: any, res: any) => Promise<unknown>) => (req: any, res: any, next: any) =>
@@ -17,7 +30,7 @@ router.get(
   wrap(async (req, res) => {
     const store = await getStore();
     const result = await store.listVendors({
-      q: String(req.query.q ?? ""),
+      q: String(req.query.q ?? "").trim(),
       category: String(req.query.category ?? "").toLowerCase(),
     });
     res.json(result);
@@ -37,9 +50,10 @@ router.get(
 );
 
 // GET /api/vendors/:id/menu       → public menu (hidden items excluded)
-// GET /api/vendors/:id/menu?all=1 → menu manager view, includes hidden items
+// GET /api/vendors/:id/menu?all=1 → menu manager view (own vendor login), includes hidden items
 router.get(
   "/:id/menu",
+  (req, res, next) => (req.query.all === "1" ? requireOwnVendor(req, res, next) : next()),
   wrap(async (req, res) => {
     const store = await getStore();
     const wantsAll = req.query.all === "1";
@@ -50,9 +64,10 @@ router.get(
   })
 );
 
-// POST /api/vendors/:id/menu  → add a menu item
+// POST /api/vendors/:id/menu  (own vendor login) → add a menu item
 router.post(
   "/:id/menu",
+  requireOwnVendor,
   wrap(async (req, res) => {
     const store = await getStore();
     const vendor = await store.getVendor(req.params.id);
@@ -66,12 +81,8 @@ router.post(
       hidden?: boolean;
     };
 
-    if (!name || name.trim() === "") {
-      return res.status(400).json({ error: "name is required" });
-    }
-    if (typeof priceGhs !== "number" || !Number.isFinite(priceGhs) || priceGhs < 0) {
-      return res.status(400).json({ error: "priceGhs must be a number >= 0" });
-    }
+    if (!isValidName(name)) return res.status(400).json({ error: NAME_ERROR });
+    if (!isValidPrice(priceGhs)) return res.status(400).json({ error: PRICE_ERROR });
     if (typeof category !== "string" || !isMenuCategory(category)) {
       return res.status(400).json({ error: "category must be rice, snacks or drinks" });
     }
@@ -80,15 +91,14 @@ router.post(
       .toLowerCase()
       .trim()
       .replace(/[^a-z0-9]+/g, "-")
+      .slice(0, 56) // the id column holds 64; leaves room for a "-2" suffix
       .replace(/^-+|-+$/g, "");
     const baseId = slug || "item";
 
-    // ids are unique across the whole menu_items table
+    // ids are unique across the whole menu_items table, so check every vendor's menu
     let id = baseId;
     let n = 2;
-    const existing = await store.listMenu(vendor.id, true);
-    const used = new Set(existing.map((m) => m.id));
-    while (used.has(id)) {
+    while (await store.menuItemIdExists(id)) {
       id = `${baseId}-${n++}`;
     }
 
@@ -107,9 +117,10 @@ router.post(
   })
 );
 
-// PATCH /api/vendors/:id/menu/:itemId  → edit a menu item (or hide/show it)
+// PATCH /api/vendors/:id/menu/:itemId  (own vendor login) → edit a menu item (or hide/show it)
 router.patch(
   "/:id/menu/:itemId",
+  requireOwnVendor,
   wrap(async (req, res) => {
     const store = await getStore();
     const vendor = await store.getVendor(req.params.id);
@@ -129,15 +140,11 @@ router.patch(
     const patch: Parameters<typeof store.updateMenuItem>[2] = {};
 
     if (name !== undefined) {
-      if (typeof name !== "string" || name.trim() === "") {
-        return res.status(400).json({ error: "name must be a non-empty string" });
-      }
+      if (!isValidName(name)) return res.status(400).json({ error: NAME_ERROR });
       patch.name = name.trim();
     }
     if (priceGhs !== undefined) {
-      if (typeof priceGhs !== "number" || !Number.isFinite(priceGhs) || priceGhs < 0) {
-        return res.status(400).json({ error: "priceGhs must be a number >= 0" });
-      }
+      if (!isValidPrice(priceGhs)) return res.status(400).json({ error: PRICE_ERROR });
       patch.priceGhs = priceGhs;
     }
     if (category !== undefined) {

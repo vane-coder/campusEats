@@ -1,3 +1,4 @@
+import "./env"; // must stay first
 import { createApp } from "./app";
 
 const PORT = Number(process.env.PORT ?? 4000);

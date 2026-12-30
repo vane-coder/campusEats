@@ -23,6 +23,7 @@ export interface MenuItem {
   category: MenuCategory;
   imageUrl?: string;
   hidden?: boolean;
+  unconfirmed?: boolean; // sample item, not yet checked with the real vendor
 }
 
 export interface OrderItem {
@@ -45,13 +46,17 @@ export interface Order {
   pickupTime: string;
   note?: string;
   createdAt: string;
-  preparingAt?: string;
-  readyAt?: string;
+  preparingAt?: string; // when the vendor pressed "Start preparing"
+  readyAt?: string; // when the vendor pressed "Mark ready"
 }
 
+/** Today's figures on the vendor dashboard. */
 export interface DailySummary {
-  date: string;
+  date: string; // YYYY-MM-DD
   orderCount: number;
   salesGhs: number;
-  avgPrepMinutes: number | null;
+  avgPrepMinutes: number | null; // null until an order has been made ready
 }
+
+// An order before the store has given it an id.
+export type NewOrder = Omit<Order, "id">;
