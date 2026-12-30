@@ -48,3 +48,11 @@ export interface Order {
   note?: string;
   createdAt: string; // ISO timestamp
 }
+
+export interface DailySummary {
+  date: string;
+  orderCount: number;
+  salesGhs: number;
+  avgPrepMinutes: number | null;
+}
+
