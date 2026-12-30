@@ -9,6 +9,7 @@ PRAGMA foreign_keys = ON;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS menu_items;
+DROP TABLE IF EXISTS vendor_accounts;
 DROP TABLE IF EXISTS vendors;
 
 -- Vendors (canteens, food courts, joints) -----------------------------------
@@ -25,6 +26,14 @@ CREATE TABLE vendors (
     CHECK (rating >= 0 AND rating <= 5)
 );
 
+-- Vendor logins ---------------------------------------------------------------
+-- One password per vendor, stored as a salted scrypt hash (backend/src/auth.ts).
+-- Set one with: npm run vendor:password -- <vendor-id>
+CREATE TABLE vendor_accounts (
+    vendor_id     TEXT PRIMARY KEY REFERENCES vendors(id) ON DELETE CASCADE,
+    password_hash TEXT NOT NULL
+);
+
 -- Menu items ----------------------------------------------------------------
 CREATE TABLE menu_items (
     id         TEXT PRIMARY KEY,           -- e.g. 'jollof-chicken'
@@ -34,6 +43,7 @@ CREATE TABLE menu_items (
     category   TEXT NOT NULL,              -- rice | snacks | drinks
     image_url  TEXT,
     hidden     INTEGER NOT NULL DEFAULT 0,
+    unconfirmed INTEGER NOT NULL DEFAULT 0, -- sample item, not yet checked with the vendor
     CHECK (category IN ('rice', 'snacks', 'drinks')),
     CHECK (price_ghs >= 0)
 );
@@ -52,11 +62,15 @@ CREATE TABLE orders (
     service_fee_ghs REAL NOT NULL,
     total_ghs       REAL NOT NULL,
     created_at      TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    student_id      TEXT,                  -- random id kept in the student's browser
+    preparing_at    TEXT,                  -- set by "Start preparing"
+    ready_at        TEXT,                  -- set by "Mark ready"
     CHECK (status IN ('received', 'preparing', 'ready', 'collected', 'cancelled'))
 );
 
 CREATE INDEX idx_orders_vendor ON orders(vendor_id);
 CREATE INDEX idx_orders_status ON orders(status);
+CREATE INDEX idx_orders_student ON orders(student_id);
 
 -- Order line items ----------------------------------------------------------
 CREATE TABLE order_items (
