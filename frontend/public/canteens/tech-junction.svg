@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="960" height="540">
+<title>Chef holding a covered plate in the air</title>
+<defs><clipPath id="disc"><path d="M0-20h320V96H236a76 76 0 0 1-152 0H0z"/></clipPath></defs>
+<circle cx="160" cy="96" r="82" fill="#FFFFFF"/><circle cx="160" cy="96" r="76" fill="#FFD9A0"/>
+<g transform="translate(320 0) scale(-1 1)"><g clip-path="url(#disc)"><path d="M84 96h152a76 76 0 0 1-152 0z" fill="#FBBF6B"/><path d="M108 190q-2-58 30-66l22-6 22 6q32 8 30 66z" fill="#FFFFFF"/>
+<path d="M160 130v60" stroke="#DDE3EA" stroke-width="2"/><circle cx="151" cy="141" r="2.400" fill="#C2410C"/><circle cx="151" cy="153" r="2.400" fill="#C2410C"/><circle cx="151" cy="165" r="2.400" fill="#C2410C"/><circle cx="169" cy="141" r="2.400" fill="#C2410C"/><circle cx="169" cy="153" r="2.400" fill="#C2410C"/><circle cx="169" cy="165" r="2.400" fill="#C2410C"/>
+<path d="M142 120q18 14 36 0l3 7q-21 15-42 0z" fill="#C2410C"/><path d="M156 130l-5 13 9-5 9 5-5-13z" fill="#C2410C"/><path d="M150 104h20v16q-10 8-20 0z" fill="#6E4124"/>
+<circle cx="138" cy="86" r="5" fill="#8A5532"/><circle cx="182" cy="86" r="5" fill="#8A5532"/>
+<path d="M138 74h44v14a22 24 0 0 1-44 0z" fill="#8A5532"/>
+<circle cx="151" cy="85" r="2.600" fill="#2B1A12"/><circle cx="169" cy="85" r="2.600" fill="#2B1A12"/>
+<path d="M146 78q5-3.500 9 0M165 78q4-3.500 9 0" stroke="#2B1A12" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M160 87q-3 5 0 6" stroke="#6E4124" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M152 98q8 7 16 0z" fill="#FFFFFF"/><path d="M160 94q-7-4-14 3 7 3 14 0 7 3 14 0-7-7-14-3z" fill="#2B1A12"/><g transform="rotate(0 160 70)"><path d="M140 62V42h40v20z" fill="#FFFFFF"/>
+<circle cx="141" cy="36" r="13" fill="#FFFFFF"/><circle cx="160" cy="29" r="16" fill="#FFFFFF"/><circle cx="179" cy="36" r="13" fill="#FFFFFF"/>
+<path d="M150 42v15M160 39v18M170 42v15" stroke="#DDE3EA" stroke-width="2" stroke-linecap="round"/>
+<rect x="137" y="60" width="46" height="14" rx="4" fill="#FFFFFF" stroke="#DDE3EA" stroke-width="1.500"/></g><path d="M124 140q-22 14-14 34" stroke="#DDE3EA" stroke-width="23" fill="none" stroke-linecap="round"/><path d="M124 140q-22 14-14 34" stroke="#FFFFFF" stroke-width="20" fill="none" stroke-linecap="round"/></g>
+<path d="M198 140 L230 126 L238 98" stroke="#DDE3EA" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 140 L230 126 L238 98" stroke="#FFFFFF" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="239" cy="87" r="9" fill="#8A5532"/><g transform="translate(-9 8)"><ellipse cx="250" cy="68" rx="40" ry="6" fill="#fff"/><path d="M210 68q40 12 80 0-8 9-40 9t-40-9z" fill="#DDE3EA"/><path d="M220 65a30 30 0 0 1 60 0q-30 7-60 0z" fill="#C9D3DE"/><path d="M229 60a22 22 0 0 1 15-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="250" cy="33" r="4.500" fill="#F5B301"/></g><path transform="translate(48 82) scale(1)" d="M0-10 3-3 10-3 4.500 1.500 6.500 9 0 4.500-6.500 9-4.500 1.500-10-3-3-3z" fill="#FDE68A"/><path transform="translate(30 112) scale(0.6)" d="M0-10 3-3 10-3 4.500 1.500 6.500 9 0 4.500-6.500 9-4.500 1.500-10-3-3-3z" fill="#FDE68A"/><path transform="translate(62 126) scale(0.6)" d="M0-10 3-3 10-3 4.500 1.500 6.500 9 0 4.500-6.500 9-4.500 1.500-10-3-3-3z" fill="#FDE68A"/></g></svg>

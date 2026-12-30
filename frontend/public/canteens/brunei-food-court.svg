@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="960" height="540">
+<title>Chef serving a steaming bowl</title>
+<defs><clipPath id="disc"><path d="M0-20h320V96H236a76 76 0 0 1-152 0H0z"/></clipPath></defs>
+<circle cx="160" cy="96" r="82" fill="#F5B301"/><circle cx="160" cy="96" r="76" fill="#CFEFD6"/>
+<g clip-path="url(#disc)"><path d="M84 96h152a76 76 0 0 1-152 0z" fill="#9BD8AA"/><path d="M108 190q-2-58 30-66l22-6 22 6q32 8 30 66z" fill="#FFFFFF"/>
+<path d="M160 130v60" stroke="#DDE3EA" stroke-width="2"/><circle cx="151" cy="141" r="2.400" fill="#15803D"/><circle cx="151" cy="153" r="2.400" fill="#15803D"/><circle cx="151" cy="165" r="2.400" fill="#15803D"/><circle cx="169" cy="141" r="2.400" fill="#15803D"/><circle cx="169" cy="153" r="2.400" fill="#15803D"/><circle cx="169" cy="165" r="2.400" fill="#15803D"/>
+<path d="M142 120q18 14 36 0l3 7q-21 15-42 0z" fill="#15803D"/><path d="M156 130l-5 13 9-5 9 5-5-13z" fill="#15803D"/><circle cx="134" cy="92" r="12" fill="#2B1A12"/><circle cx="186" cy="92" r="12" fill="#2B1A12"/><path d="M150 104h20v16q-10 8-20 0z" fill="#55301A"/>
+<circle cx="138" cy="86" r="5" fill="#6B3F24"/><circle cx="182" cy="86" r="5" fill="#6B3F24"/>
+<path d="M138 74h44v14a22 24 0 0 1-44 0z" fill="#6B3F24"/>
+<circle cx="151" cy="85" r="2.600" fill="#2B1A12"/><circle cx="169" cy="85" r="2.600" fill="#2B1A12"/>
+<path d="M146 78q5-3.500 9 0M165 78q4-3.500 9 0" stroke="#2B1A12" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M160 87q-3 5 0 6" stroke="#55301A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M152 98q8 7 16 0z" fill="#FFFFFF"/><circle cx="138" cy="96" r="2.500" fill="#F5B301"/><circle cx="182" cy="96" r="2.500" fill="#F5B301"/><g transform="rotate(0 160 70)"><path d="M140 62V56h40v6z" fill="#FFFFFF"/>
+<circle cx="141" cy="50" r="13" fill="#FFFFFF"/><circle cx="160" cy="43" r="16" fill="#FFFFFF"/><circle cx="179" cy="50" r="13" fill="#FFFFFF"/>
+<path d="M150 56v1M160 53v4M170 56v1" stroke="#DDE3EA" stroke-width="2" stroke-linecap="round"/>
+<rect x="137" y="60" width="46" height="14" rx="4" fill="#FFFFFF" stroke="#DDE3EA" stroke-width="1.500"/></g><path d="M120 142 L112 166 L128 158" stroke="#DDE3EA" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 142 L112 166 L128 158" stroke="#FFFFFF" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="157" r="9" fill="#6B3F24"/><path d="M200 142 L208 166 L192 158" stroke="#DDE3EA" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 142 L208 166 L192 158" stroke="#FFFFFF" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="157" r="9" fill="#6B3F24"/></g>
+<path d="M122 142h76q-2 30-38 30t-38-30z" fill="#3B2A20"/><path d="M128 151q32 9 64 0" stroke="#F5B301" stroke-width="3" fill="none"/><ellipse cx="160" cy="142" rx="38" ry="8" fill="#55402F"/><ellipse cx="160" cy="142" rx="32" ry="5.500" fill="#E8590C"/><circle cx="150" cy="140" r="6" fill="#FFF3D6"/><circle cx="168" cy="140" r="5" fill="#FFF3D6"/><circle cx="159" cy="143" r="2.500" fill="#16A34A"/><circle cx="126" cy="155" r="8" fill="#6B3F24"/><circle cx="194" cy="155" r="8" fill="#6B3F24"/><g fill="#FDE68A"><path d="M46 62c-9 0-14 7-14 16s6 14 11 15l-2 40a5 5 0 0 0 10 0l-2-40c5-1 11-6 11-15s-5-16-14-16z"/></g><g fill="none" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"><path d="M264 64v18q0 11 10 11t10-11V64M274 64v69"/></g></svg>
