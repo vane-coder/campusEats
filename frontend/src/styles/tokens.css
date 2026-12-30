@@ -1,31 +1,41 @@
 /* Design tokens — single source of truth for colour, type and spacing.
-   Mirrors docs/design-tokens.md. Use var(--token) everywhere; never hard-code hex. */
+   Use var(--token) everywhere. The site follows the device's light or dark setting. */
 
 :root {
-  /* Colour */
-  --jollof: #c2410c; /* primary: buttons, header, links */
-  --cocoa: #2b1b12; /* headings, footer */
-  --green: #15803d; /* success, "Ready", add to menu */
+  color-scheme: light;
+
+  /* Brand */
+  --jollof: #c2410c; /* primary: prices, links, highlights */
+  --jollof-dark: #9a3412;
+  --green: #15803d; /* success, "Ready" */
   --gold: #f5b301; /* highlights, rating stars */
-  --cream: #fff8f1; /* page background */
-  --ink: #1f2937; /* body text */
-  --slate: #64748b; /* secondary text, icons */
-  --amber: #b45309; /* status: preparing */
+  --amber: #b45309; /* status: preparing, medium queue */
+  --red: #b91c1c; /* cancelled, high queue */
   --info-blue: #1d4ed8; /* status: received, focus ring */
   --white: #ffffff;
+  --cocoa: #110e0c; /* hero, footer and other always-dark areas */
+  --cocoa-card: #1a1512;
+  --sand: #d6cfc8; /* text on dark areas */
+  --peach: #fdba74; /* accents on dark areas */
+
+  /* Surfaces and text (these change in dark mode) */
+  --bg: #ffffff;
+  --bg-alt: #faf6f1;
+  --card: #ffffff;
+  --line: #eae3db;
+  --ink: #1a1410; /* headings and body text */
+  --slate: #6b625b; /* secondary text, icons */
+  --success-text: #15803d;
+  --glass: rgba(255, 255, 255, 0.82);
+
+  --gradient: linear-gradient(135deg, #d9480f, #b93a08);
+  --gradient-hover: linear-gradient(135deg, #c2410c, #9a3412);
 
   /* Typography */
   --font-head: "Poppins", "Segoe UI", sans-serif;
-  --font-body: "Inter", Arial, sans-serif;
-
-  --fs-h1: 24px;
-  --fs-h2: 20px;
-  --fs-h3: 16px;
+  --font-body: "Inter", "Segoe UI", sans-serif;
   --fs-body: 16px;
-  --fs-caption: 13px;
-
-  --lh-body: 1.5;
-  --lh-head: 1.25;
+  --fs-caption: 14px;
 
   /* Spacing scale (8px base) */
   --space-1: 8px;
@@ -34,22 +44,30 @@
   --space-4: 32px;
 
   /* Shape */
-  --radius-card: 12px;
-  --radius-btn: 8px;
+  --radius-card: 16px;
+  --radius-btn: 10px;
   --radius-chip: 999px;
-
-  --shadow-card: 0 1px 3px rgba(43, 27, 18, 0.12);
+  --shadow-card: 0 1px 2px rgba(26, 20, 16, 0.04), 0 10px 28px rgba(26, 20, 16, 0.05);
+  --shadow-lift: 0 18px 40px rgba(26, 20, 16, 0.13);
 
   /* Touch target minimum */
   --tap: 44px;
 }
 
-/* Desktop type scale */
-@media (min-width: 1024px) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --fs-h1: 32px;
-    --fs-h2: 24px;
-    --fs-h3: 18px;
-    --fs-caption: 14px;
+    color-scheme: dark;
+    --jollof: #f0733a;
+    --info-blue: #60a5fa;
+    --bg: #110e0c;
+    --bg-alt: #171210;
+    --card: #1c1613;
+    --line: rgba(255, 255, 255, 0.1);
+    --ink: #f5efe8;
+    --slate: #a8a29e;
+    --success-text: #4ade80;
+    --glass: rgba(17, 14, 12, 0.76);
+    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px rgba(0, 0, 0, 0.4);
+    --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.55);
   }
 }
