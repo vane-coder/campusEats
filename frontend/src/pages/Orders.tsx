@@ -18,7 +18,7 @@ export default function Orders() {
   const [showPast, setShowPast] = useState(false);
 
   useEffect(() => {
-    api.listOrders().then(setOrders).catch(() => setError(true));
+    api.listMyOrders().then(setOrders).catch(() => setError(true));
   }, []);
 
   const active = (orders ?? []).filter((o) => !isPast(o));
