@@ -4,7 +4,7 @@ import type { MenuItem, Vendor } from "../types";
 import { api } from "../api/client";
 import { formatGhs } from "../format";
 import { useAddToCart } from "../useAddToCart";
-import { FoodArt, ItemPicture } from "./FoodArt";
+import { ItemPicture, photoOf } from "./FoodArt";
 import Icon, { type IconName } from "./Icon";
 import QueueBadge from "./QueueBadge";
 import Reveal from "./Reveal";
@@ -54,7 +54,7 @@ function PhonePreview() {
   return (
     <div className="phone-box" aria-hidden="true">
       <div className="float-card float-left">
-        <FoodArt name="Jollof & Chicken" category="rice" size={44} />
+        <img src="/food/jollof-chicken.jpg" alt="" width={44} height={44} style={{ borderRadius: 12 }} />
         <span>
           <b>Jollof & Chicken</b>
           Added to cart
@@ -136,7 +136,7 @@ export function PopularDishes() {
             <article key={item.id} className="dish">
               <div className="dish-picture">
                 <ItemPicture item={item} size={150} />
-                {!item.imageUrl && item.category !== "drinks" && (
+                {!photoOf(item) && item.category !== "drinks" && (
                   <span className="steam" aria-hidden="true">
                     <i />
                     <i />

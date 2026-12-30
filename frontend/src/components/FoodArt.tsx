@@ -72,11 +72,37 @@ export function FoodArt({ name, category, size }: { name: string; category: Menu
   );
 }
 
+// Dishes with a photo in frontend/public/food, named after the dish's id.
+const PHOTOS = [
+  "jollof-chicken",
+  "waakye-special",
+  "fried-rice-egg",
+  "sobolo-500",
+  "banku-tilapia",
+  "kenkey-fish",
+  "chicken-kebab",
+  "bofrot-5",
+  "bottled-water",
+  "egg-sandwich",
+  "rice-stew",
+  "chocolate-milk",
+  "fruit-salad",
+];
+
+/** Where a menu item's photo is, if it has one. */
+export function photoOf(item: MenuItem): string | undefined {
+  return item.imageUrl || (PHOTOS.includes(item.id) ? `/food/${item.id}.jpg` : undefined);
+}
+
 /** A menu item's photo, or its drawing. */
 export function ItemPicture({ item, size }: { item: MenuItem; size: number }) {
-  if (item.imageUrl) return <img src={item.imageUrl} alt="" loading="lazy" />;
+  const photo = photoOf(item);
+  if (photo) return <img src={photo} alt="" loading="lazy" />;
   return <FoodArt name={item.name} category={item.category} size={size} />;
 }
+
+// Canteens with a logo in frontend/public/canteens, named after the canteen's id.
+const LOGOS = ["tech-junction", "brunei-food-court", "unity-hall-joint"];
 
 /** The coloured banner on a vendor's card and menu page. */
 export function VendorCover({ vendor }: { vendor: Vendor }) {
@@ -91,6 +117,8 @@ export function VendorCover({ vendor }: { vendor: Vendor }) {
     <div className="cover" style={{ "--from": from, "--to": to } as CSSProperties} aria-hidden="true">
       {vendor.imageUrl ? (
         <img src={vendor.imageUrl} alt="" loading="lazy" />
+      ) : LOGOS.includes(vendor.id) ? (
+        <img src={`/canteens/${vendor.id}.svg`} alt="" style={{ objectFit: "contain" }} />
       ) : (
         <>
           <span className="cover-initials">{initials}</span>
