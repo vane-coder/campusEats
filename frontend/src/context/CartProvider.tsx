@@ -10,6 +10,8 @@ interface CartState {
   vendorId: string | null;
   items: OrderItem[];
   note: string;
+  pickupTime: string;
+  setPickupTime: (pickupTime: string) => void;
   add: (item: MenuItem) => void;
   setQuantity: (menuItemId: string, quantity: number) => void;
   setNote: (note: string) => void;
@@ -26,6 +28,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [vendorId, setVendorId] = useState<string | null>(null);
   const [items, setItems] = useState<OrderItem[]>([]);
   const [note, setNote] = useState("");
+  const [pickupTime, setPickupTime] = useState("ASAP (about 15 min)");
+
 
   function add(item: MenuItem) {
     // Switching vendor resets the cart (one vendor per order).
@@ -59,6 +63,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems([]);
     setNote("");
     setVendorId(null);
+    setPickupTime("ASAP (about 15 min)");
+
   }
 
   const subtotalGhs = useMemo(
@@ -73,6 +79,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     vendorId,
     items,
     note,
+    pickupTime,
+    setPickupTime,
     add,
     setQuantity,
     setNote,
