@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Vendor } from "../types";
 import { api } from "../api/client";
 import { vendorApi } from "../api/vendor";
+import Icon from "./Icon";
 
 // VendorLogin: pick your canteen and enter its password.
 
@@ -37,39 +38,45 @@ export default function VendorLogin({ notice, onLogin }: Props) {
   }
 
   return (
-    <section className="card vendor-login">
-      <h1>Vendor login</h1>
-      <form className="vendor-form" onSubmit={handleSubmit}>
-        <label>
-          Canteen
-          <select value={vendorId} onChange={(e) => setVendorId(e.target.value)} required>
-            <option value="">Choose your canteen</option>
-            {vendors.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Password
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </label>
-        {error && (
-          <p role="alert" className="vendor-error">
-            {error}
-          </p>
-        )}
-        <button className="btn-primary" type="submit" disabled={busy}>
-          {busy ? "Logging in…" : "Log in"}
-        </button>
-      </form>
+    <section className="wrap page">
+      <div className="card vendor-login">
+        <span className="step-icon">
+          <Icon name="store" size={24} />
+        </span>
+        <h1>Vendor login</h1>
+        <p className="muted">See your orders, update your menu and check today’s sales.</p>
+        <form className="vendor-form" onSubmit={handleSubmit}>
+          <label>
+            Canteen
+            <select value={vendorId} onChange={(e) => setVendorId(e.target.value)} required>
+              <option value="">Choose your canteen</option>
+              {vendors.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </label>
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+          <button className="btn-primary btn-wide" type="submit" disabled={busy}>
+            {busy ? "Logging in…" : "Log in"}
+          </button>
+        </form>
+      </div>
     </section>
   );
 }
