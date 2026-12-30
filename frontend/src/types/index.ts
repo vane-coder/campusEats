@@ -25,7 +25,7 @@ export interface MenuItem {
   category: MenuCategory;
   imageUrl?: string;
   hidden?: boolean;
-  unconfirmed?: boolean;
+  unconfirmed?: boolean; // sample item, not yet checked with the real vendor
 }
 
 export interface OrderItem {
@@ -48,20 +48,20 @@ export interface Order {
   pickupTime: string; // e.g. "ASAP (about 15 min)"
   note?: string;
   createdAt: string; // ISO timestamp
+  preparingAt?: string; // when the vendor pressed "Start preparing"
+  readyAt?: string; // when the vendor pressed "Mark ready"
 }
 
-export interface OrderDetails extends Order {
-  estimatedPrepMinutes?: number;
-  vendorPhone?: string;
-  canCancel?: boolean;
-  preparingAt?: string;
-  readyAt?: string;
-}
-
+/** Today's figures on the vendor dashboard. */
 export interface DailySummary {
-  date: string;
+  date: string; // YYYY-MM-DD
   orderCount: number;
   salesGhs: number;
-  avgPrepMinutes: number | null;
+  avgPrepMinutes: number | null; // null until an order has been made ready
 }
 
+/** What GET /orders/:id returns. The pickup code is only sent to the student who ordered. */
+export interface OrderDetails extends Omit<Order, "pickupCode"> {
+  pickupCode?: string;
+  canCancel: boolean;
+}

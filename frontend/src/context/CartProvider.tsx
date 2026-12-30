@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { MenuItem, OrderItem } from "../types";
+import { ASAP } from "../pickup";
 
 // Cart state shared across pages (the "CartProvider (Context)" component in the
 // design document). A cart holds items from a single vendor at a time.
@@ -11,10 +12,10 @@ interface CartState {
   items: OrderItem[];
   note: string;
   pickupTime: string;
-  setPickupTime: (pickupTime: string) => void;
   add: (item: MenuItem) => void;
   setQuantity: (menuItemId: string, quantity: number) => void;
   setNote: (note: string) => void;
+  setPickupTime: (pickupTime: string) => void;
   clear: () => void;
   subtotalGhs: number;
   serviceFeeGhs: number;
@@ -28,13 +29,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [vendorId, setVendorId] = useState<string | null>(null);
   const [items, setItems] = useState<OrderItem[]>([]);
   const [note, setNote] = useState("");
-  const [pickupTime, setPickupTime] = useState("ASAP (about 15 min)");
-
+  const [pickupTime, setPickupTime] = useState(ASAP);
 
   function add(item: MenuItem) {
     // Switching vendor resets the cart (one vendor per order).
     if (vendorId && vendorId !== item.vendorId) {
       setItems([]);
+      setPickupTime(ASAP); // the other vendor may have different hours
     }
     setVendorId(item.vendorId);
     setItems((prev) => {
@@ -62,9 +63,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   function clear() {
     setItems([]);
     setNote("");
+    setPickupTime(ASAP);
     setVendorId(null);
-    setPickupTime("ASAP (about 15 min)");
-
   }
 
   const subtotalGhs = useMemo(
@@ -80,10 +80,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     items,
     note,
     pickupTime,
-    setPickupTime,
     add,
     setQuantity,
     setNote,
+    setPickupTime,
     clear,
     subtotalGhs,
     serviceFeeGhs,
