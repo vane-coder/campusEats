@@ -87,6 +87,7 @@ const PHOTOS = [
   "rice-stew",
   "chocolate-milk",
   "fruit-salad",
+  "plantain-chips",
 ];
 
 /** Where a menu item's photo is, if it has one. */
