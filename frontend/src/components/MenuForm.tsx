@@ -8,9 +8,10 @@ interface Props {
   vendorId: string;
   initial?: Partial<MenuItem>;
   onSubmit: (item: Omit<MenuItem, "id">) => void;
+  onCancel?: () => void;
 }
 
-export default function MenuForm({ vendorId, initial, onSubmit }: Props) {
+export default function MenuForm({ vendorId, initial, onSubmit, onCancel }: Props) {
   const [name, setName] = useState(initial?.name ?? "");
   const [priceGhs, setPriceGhs] = useState(initial?.priceGhs ?? 0);
   const [category, setCategory] = useState<MenuCategory>(initial?.category ?? "rice");
@@ -47,6 +48,12 @@ export default function MenuForm({ vendorId, initial, onSubmit }: Props) {
       <button className="btn-success" type="submit">
         Save item
       </button>
+      {onCancel && (
+  <button type="button" onClick={onCancel}>
+    Cancel
+  </button>
+)}
+
     </form>
   );
 }
