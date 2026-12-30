@@ -20,6 +20,8 @@ export interface Store {
   listVendors(filters: { q?: string; category?: string }): Promise<Vendor[]>;
   getVendor(id: string): Promise<Vendor | undefined>;
   getVendorPasswordHash(vendorId: string): Promise<string | undefined>;
+  setVendorPasswordHash(vendorId: string, passwordHash: string): Promise<void>;
+
 
   /** Full menu for a vendor; `includeHidden` is the vendor-manager view. */
   listMenu(vendorId: string, includeHidden?: boolean): Promise<MenuItem[]>;
@@ -72,6 +74,15 @@ function mockStore(): Store {
         | undefined;
       return v?.passwordHash ?? v?.password_hash;
     },
+        async setVendorPasswordHash(vendorId, passwordHash) {
+      const v = vendors.find((x) => x.id === vendorId) as
+        | { passwordHash?: string; password_hash?: string }
+        | undefined;
+      if (v) {
+        v.passwordHash = passwordHash;
+      }
+    },
+
 
     async listMenu(vendorId, includeHidden = false) {
       return menuItems.filter((m) => m.vendorId === vendorId && (includeHidden || !m.hidden)).map(toItem);
@@ -221,6 +232,13 @@ async function postgresStore(): Promise<Store> {
       );
       return res.rows[0]?.password_hash ?? undefined;
     },
+        async setVendorPasswordHash(vendorId, passwordHash) {
+      await pool.query(
+        "UPDATE vendors SET password_hash = $1 WHERE id = $2",
+        [passwordHash, vendorId]
+      );
+    },
+
 
     async listMenu(vendorId, includeHidden = false) {
       const res = await pool.query(
@@ -409,6 +427,13 @@ function sqliteStore(): Store {
         .get(vendorId) as { password_hash?: string | null } | undefined;
       return r?.password_hash ?? undefined;
     },
+        async setVendorPasswordHash(vendorId, passwordHash) {
+      db.prepare("UPDATE vendors SET password_hash = ? WHERE id = ?").run(
+        passwordHash,
+        vendorId
+      );
+    },
+
 
     async listMenu(vendorId, includeHidden = false) {
       const sql = `SELECT * FROM menu_items WHERE vendor_id = ?${includeHidden ? "" : " AND hidden = 0"} ORDER BY id`;
