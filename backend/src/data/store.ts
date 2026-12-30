@@ -19,6 +19,8 @@ export interface Store {
   /** Vendor directory, optional name search and category filter. */
   listVendors(filters: { q?: string; category?: string }): Promise<Vendor[]>;
   getVendor(id: string): Promise<Vendor | undefined>;
+  getVendorPasswordHash(vendorId: string): Promise<string | undefined>;
+
   /** Full menu for a vendor; `includeHidden` is the vendor-manager view. */
   listMenu(vendorId: string, includeHidden?: boolean): Promise<MenuItem[]>;
   /** A single menu item belonging to a vendor (regardless of hidden). */
@@ -64,6 +66,13 @@ function mockStore(): Store {
       const v = vendors.find((x) => x.id === id);
       return v ? toVendor(v) : undefined;
     },
+        async getVendorPasswordHash(vendorId) {
+      const v = vendors.find((x) => x.id === vendorId) as
+        | { passwordHash?: string; password_hash?: string }
+        | undefined;
+      return v?.passwordHash ?? v?.password_hash;
+    },
+
     async listMenu(vendorId, includeHidden = false) {
       return menuItems.filter((m) => m.vendorId === vendorId && (includeHidden || !m.hidden)).map(toItem);
     },
@@ -205,6 +214,14 @@ async function postgresStore(): Promise<Store> {
       const res = await pool.query(`${vendorSql} WHERE v.id = $1`, [id]);
       return res.rows[0] ? rowVendor(res.rows[0]) : undefined;
     },
+        async getVendorPasswordHash(vendorId) {
+      const res = await pool.query(
+        "SELECT password_hash FROM vendors WHERE id = $1",
+        [vendorId]
+      );
+      return res.rows[0]?.password_hash ?? undefined;
+    },
+
     async listMenu(vendorId, includeHidden = false) {
       const res = await pool.query(
         `${itemSql} WHERE vendor_id = $1${includeHidden ? "" : " AND hidden = FALSE"} ORDER BY id`,
@@ -386,6 +403,13 @@ function sqliteStore(): Store {
       const r = db.prepare("SELECT * FROM vendors WHERE id = ?").get(id) as Record<string, any> | undefined;
       return r ? rowVendor(r) : undefined;
     },
+        async getVendorPasswordHash(vendorId) {
+      const r = db
+        .prepare("SELECT password_hash FROM vendors WHERE id = ?")
+        .get(vendorId) as { password_hash?: string | null } | undefined;
+      return r?.password_hash ?? undefined;
+    },
+
     async listMenu(vendorId, includeHidden = false) {
       const sql = `SELECT * FROM menu_items WHERE vendor_id = ?${includeHidden ? "" : " AND hidden = 0"} ORDER BY id`;
       return (db.prepare(sql).all(vendorId) as Record<string, any>[]).map(rowItem);

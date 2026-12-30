@@ -45,4 +45,13 @@ export interface Order {
   pickupTime: string;
   note?: string;
   createdAt: string;
+  preparingAt?: string;
+  readyAt?: string;
+}
+
+export interface DailySummary {
+  date: string;
+  orderCount: number;
+  salesGhs: number;
+  avgPrepMinutes: number | null;
 }
