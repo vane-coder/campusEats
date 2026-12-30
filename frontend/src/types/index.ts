@@ -25,6 +25,7 @@ export interface MenuItem {
   category: MenuCategory;
   imageUrl?: string;
   hidden?: boolean;
+  unconfirmed?: boolean;
 }
 
 export interface OrderItem {
@@ -47,6 +48,14 @@ export interface Order {
   pickupTime: string; // e.g. "ASAP (about 15 min)"
   note?: string;
   createdAt: string; // ISO timestamp
+}
+
+export interface OrderDetails extends Order {
+  estimatedPrepMinutes?: number;
+  vendorPhone?: string;
+  canCancel?: boolean;
+  preparingAt?: string;
+  readyAt?: string;
 }
 
 export interface DailySummary {
