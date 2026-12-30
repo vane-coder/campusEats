@@ -1,26 +1,79 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { useCart } from "../context/CartProvider";
+import Icon from "./Icon";
 
-// Top navigation (shown on tablet/desktop). On mobile, BottomNav is used instead.
-// TODO (frontend team): hide on mobile via CSS media query, add cart count badge.
+// Top of every page: scrolling announcements, then the sticky navigation.
+// On mobile the links are hidden and BottomNav is used instead.
+
+const NEWS = [
+  "Order ahead, skip the queue",
+  "Pickup in about 15 minutes",
+  "See queue levels before you go",
+  "Track your order in real time",
+  "No delivery fees, ever",
+];
 
 export default function NavBar() {
+  const { count } = useCart();
+
   return (
-    <header
-      style={{
-        background: "var(--jollof)",
-        color: "var(--white)",
-        padding: "var(--space-2)",
-      }}
-    >
-      <nav
-        className="page"
-        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: 0 }}
-      >
-        <Link to="/" style={{ color: "var(--white)", fontFamily: "var(--font-head)", fontWeight: 700, textDecoration: "none", fontSize: "var(--fs-h2)" }}>
-          CampusEats
-        </Link>
-        {/* TODO: nav links (Search, Cart, Orders) for tablet/desktop */}
-      </nav>
-    </header>
+    <>
+      <ScrollProgress />
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...NEWS, ...NEWS].map((text, i) => (
+            <span key={i}>{text}</span>
+          ))}
+        </div>
+      </div>
+      <header className="nav">
+        <div className="wrap">
+          <Link to="/" className="logo" aria-label="CampusEats home">
+            <span className="logo-mark">
+              <Icon name="fork" />
+            </span>
+            CampusEats
+          </Link>
+          <nav className="nav-links" aria-label="Main">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+            <Link to="/#vendors">Vendors</Link>
+            <NavLink to="/cart">
+              Cart
+              {count > 0 && (
+                <span key={count} className="count-badge">
+                  {count}
+                </span>
+              )}
+            </NavLink>
+            <NavLink to="/orders">My orders</NavLink>
+            <NavLink to="/vendor">For vendors</NavLink>
+          </nav>
+          <span className="campus">
+            <Icon name="pin" size={16} />
+            KNUST Campus
+          </span>
+        </div>
+      </header>
+    </>
   );
+}
+
+/** The thin line across the top that fills as you scroll. */
+function ScrollProgress() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const update = () => {
+      const { scrollHeight } = document.documentElement;
+      const progress = window.scrollY / Math.max(1, scrollHeight - window.innerHeight);
+      if (ref.current) ref.current.style.transform = `scaleX(${progress})`;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  return <div ref={ref} className="scroll-progress" aria-hidden="true" />;
 }

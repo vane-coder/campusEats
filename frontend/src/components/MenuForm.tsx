@@ -1,39 +1,55 @@
 import { useState } from "react";
 import type { MenuItem, MenuCategory } from "../types";
+import type { MenuItemInput } from "../api/vendor";
 
 // MenuForm: add or edit a menu item on the vendor dashboard.
-// TODO (frontend team): wire up to PATCH/POST endpoints once the backend adds them.
 
 interface Props {
-  vendorId: string;
-  initial?: Partial<MenuItem>;
-  onSubmit: (item: Omit<MenuItem, "id">) => void;
-  onCancel?: () => void;
+  initial?: MenuItem;
+  /** Saves the item. If it throws, the form stays open and shows the message. */
+  onSubmit: (item: MenuItemInput) => Promise<void>;
+  onCancel: () => void;
 }
 
-export default function MenuForm({ vendorId, initial, onSubmit, onCancel }: Props) {
+export default function MenuForm({ initial, onSubmit, onCancel }: Props) {
   const [name, setName] = useState(initial?.name ?? "");
-  const [priceGhs, setPriceGhs] = useState(initial?.priceGhs ?? 0);
+  const [price, setPrice] = useState(initial ? String(initial.priceGhs) : "");
   const [category, setCategory] = useState<MenuCategory>(initial?.category ?? "rice");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    onSubmit({ vendorId, name, priceGhs: Number(priceGhs), category });
+    setBusy(true);
+    setError("");
+    try {
+      await onSubmit({ name, priceGhs: Number(price), category });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setBusy(false);
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "grid", gap: "var(--space-2)" }}>
+    <form
+      className="vendor-form"
+      aria-label={initial ? `Edit ${initial.name}` : "Add menu item"}
+      onSubmit={handleSubmit}
+    >
       <label>
         Item name
-        <input value={name} onChange={(e) => setName(e.target.value)} required />
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoFocus required />
       </label>
       <label>
         Price (GHS)
         <input
           type="number"
+          inputMode="decimal"
           min={0}
-          value={priceGhs}
-          onChange={(e) => setPriceGhs(Number(e.target.value))}
+          max={999999.99}
+          step={0.01}
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
           required
         />
       </label>
@@ -45,15 +61,19 @@ export default function MenuForm({ vendorId, initial, onSubmit, onCancel }: Prop
           <option value="drinks">Drinks</option>
         </select>
       </label>
-      <button className="btn-success" type="submit">
-        Save item
-      </button>
-      {onCancel && (
-  <button type="button" onClick={onCancel}>
-    Cancel
-  </button>
-)}
-
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
+      <div className="actions">
+        <button className="btn-success" type="submit" disabled={busy}>
+          {busy ? "Saving…" : "Save item"}
+        </button>
+        <button className="btn-secondary" type="button" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }

@@ -3,6 +3,8 @@ import type { MenuItem } from "../types";
 import { vendorApi } from "../api/vendor";
 import type { MenuItemInput } from "../api/vendor";
 import { formatGhs } from "../format";
+import { ItemPicture } from "./FoodArt";
+import Icon from "./Icon";
 import MenuForm from "./MenuForm";
 
 // MenuManager: the vendor's whole menu, with add, edit and hide/show.
@@ -46,45 +48,53 @@ export default function MenuManager({ vendorId, onError }: Props) {
   }
 
   return (
-    <section id="menu" aria-labelledby="menu-heading">
+    <section aria-labelledby="menu-heading">
       <h2 id="menu-heading">Menu manager</h2>
-      <div className="card">
-        {!items && <p>Loading menu…</p>}
-        {items?.length === 0 && <p>No menu items yet. Add your first one below.</p>}
-        <ul className="vendor-menu">
-          {items?.map((item) =>
-            editing === item.id ? (
-              <li key={item.id}>
-                <MenuForm vendorId={vendorId} initial={item} onSubmit={(input) => edit(item.id, input)} onCancel={() => setEditing(null)} />
-              </li>
-            ) : (
-              <li key={item.id} className="vendor-menu-row">
-                <span className="vendor-menu-name">
-                  {item.name}
-                  {item.hidden && <span className="vendor-hidden-tag">Hidden</span>}
-                </span>
+      {!items && <p role="status">Loading menu…</p>}
+      {items?.length === 0 && <p>No menu items yet. Add your first one below.</p>}
+      <ul className="vendor-menu grid-2">
+        {items?.map((item) =>
+          editing === item.id ? (
+            <li key={item.id} className="card">
+              <MenuForm initial={item} onSubmit={(input) => edit(item.id, input)} onCancel={() => setEditing(null)} />
+            </li>
+          ) : (
+            <li key={item.id} className={`card vendor-menu-row ${item.hidden ? "is-hidden" : ""}`}>
+              <div className="tile tile-small">
+                <ItemPicture item={item} size={52} />
+              </div>
+              <div className="vendor-menu-name">
+                <strong>{item.name}</strong>
+                {item.hidden && <span className="vendor-hidden-tag">Hidden</span>}
                 <span className="price">{formatGhs(item.priceGhs)}</span>
-                <span className="vendor-menu-actions">
-                  <button className="vendor-text-btn" onClick={() => setEditing(item.id)} aria-label={`Edit ${item.name}`}>
-                    Edit
-                  </button>
-                  <button
-                    className="vendor-text-btn"
-                    onClick={() => toggleHidden(item)}
-                    aria-label={`${item.hidden ? "Show" : "Hide"} ${item.name}`}
-                  >
-                    {item.hidden ? "Show" : "Hide"}
-                  </button>
-                </span>
-              </li>
-            )
-          )}
-        </ul>
-        {editing === "new" && <MenuForm vendorId={vendorId} onSubmit={add} onCancel={() => setEditing(null)} />}
-      </div>
-      {editing !== "new" && (
-        <button className="btn-success vendor-add" onClick={() => setEditing("new")}>
-          + Add menu item
+              </div>
+              <div className="actions">
+                <button
+                  className="btn-secondary btn-small"
+                  onClick={() => setEditing(item.id)}
+                  aria-label={`Edit ${item.name}`}
+                >
+                  Edit
+                </button>
+                <button
+                  className="btn-secondary btn-small"
+                  onClick={() => toggleHidden(item)}
+                  aria-label={`${item.hidden ? "Show" : "Hide"} ${item.name}`}
+                >
+                  {item.hidden ? "Show" : "Hide"}
+                </button>
+              </div>
+            </li>
+          )
+        )}
+      </ul>
+      {editing === "new" ? (
+        <div className="card vendor-new-item">
+          <MenuForm onSubmit={add} onCancel={() => setEditing(null)} />
+        </div>
+      ) : (
+        <button className="btn-success" onClick={() => setEditing("new")}>
+          <Icon name="plus" size={18} /> Add menu item
         </button>
       )}
     </section>

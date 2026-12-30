@@ -1,38 +1,27 @@
 import type { MenuItem } from "../types";
-import { useCart } from "../context/CartProvider";
+import { formatGhs } from "../format";
+import { useAddToCart } from "../useAddToCart";
+import { ItemPicture } from "./FoodArt";
+import Icon from "./Icon";
 
 // MenuItemCard: photo, price and a one-tap Add button (from the design doc).
 
 export default function MenuItemCard({ item }: { item: MenuItem }) {
-  const { add } = useCart();
+  const add = useAddToCart();
 
   return (
-    <article
-      className="card"
-      style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}
-    >
-      {/* Image placeholder — swap for <img> with alt text */}
-      <div
-        aria-hidden
-        style={{
-          width: 56,
-          height: 56,
-          borderRadius: "var(--radius-btn)",
-          background: "#f1e9e0",
-          flexShrink: 0,
-        }}
-      />
-      <div style={{ flex: 1 }}>
+    <article className="card menu-item">
+      <div>
         <h3>{item.name}</h3>
-        <span className="price">GHS {item.priceGhs}</span>
+        {item.unconfirmed && <p className="caption">Sample item, not yet confirmed by the vendor</p>}
+        <span className="price">{formatGhs(item.priceGhs)}</span>
       </div>
-      <button
-        className="btn-primary"
-        onClick={() => add(item)}
-        aria-label={`Add ${item.name} to cart`}
-      >
-        + Add
-      </button>
+      <div className="tile">
+        <ItemPicture item={item} size={76} />
+        <button className="round-btn" onClick={() => add(item)} aria-label={`Add ${item.name} to cart`}>
+          <Icon name="plus" />
+        </button>
+      </div>
     </article>
   );
 }
